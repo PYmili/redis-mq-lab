@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">Redis List 消息队列整体流程</title>
+  <desc id="flowDesc">生产者入队、消费者出队并登记 processing、确认后删除备份；后台任务扫描超时消息重投，超过三次进入死信，并清理过期死信。</desc>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6f9f"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b7791f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+
+  <text x="600" y="56" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="24" font-weight="700" fill="#1f3b57">Redis List 消息队列整体流程</text>
+  <text x="600" y="88" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="14" fill="#5b7f95">生产 → 消费 → 确认；未 ack 超过 3 秒会重投，最多 3 次后进入死信</text>
+
+  <g stroke="#b7c4cf" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="155" y1="160" x2="155" y2="740"/>
+    <line x1="455" y1="160" x2="455" y2="740"/>
+    <line x1="760" y1="160" x2="760" y2="740"/>
+    <line x1="1050" y1="160" x2="1050" y2="740"/>
+  </g>
+
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#1f3b57" text-anchor="middle">
+    <rect x="70" y="110" width="170" height="50" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+    <text x="155" y="141">生产者</text>
+    <rect x="370" y="110" width="170" height="50" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+    <text x="455" y="141">消费者</text>
+    <rect x="670" y="110" width="180" height="50" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+    <text x="760" y="141">Redis</text>
+    <rect x="960" y="110" width="180" height="50" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+    <text x="1050" y="141">后台任务</text>
+  </g>
+
+  <g stroke="#2f6f9f" stroke-width="2" stroke-linecap="round">
+    <line x1="155" y1="205" x2="760" y2="205" marker-end="url(#arrowBlue)"/>
+    <line x1="455" y1="260" x2="760" y2="260" marker-end="url(#arrowBlue)"/>
+    <line x1="455" y1="315" x2="760" y2="315" marker-end="url(#arrowBlue)"/>
+    <path d="M 455 350 H 530 V 405 H 455" fill="none" marker-end="url(#arrowBlue)"/>
+    <line x1="455" y1="470" x2="760" y2="470" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <g stroke="#b7791f" stroke-width="2" stroke-linecap="round">
+    <line x1="1050" y1="530" x2="760" y2="530" marker-end="url(#arrowAmber)"/>
+    <line x1="1050" y1="585" x2="760" y2="585" marker-end="url(#arrowAmber)"/>
+    <line x1="1050" y1="640" x2="760" y2="640" marker-end="url(#arrowAmber)"/>
+    <line x1="1050" y1="695" x2="760" y2="695" marker-end="url(#arrowAmber)"/>
+  </g>
+
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">
+    <text x="458" y="197" fill="#2f6f9f">① LPUSH 消息（入队）</text>
+    <text x="608" y="252" fill="#2f6f9f">② RPOP 消息（出队）</text>
+    <text x="608" y="307" fill="#2f6f9f">③ HSET backup + ZADD processing</text>
+    <text x="545" y="369" fill="#2f6f9f" text-anchor="start">④ 业务处理</text>
+    <text x="608" y="462" fill="#2f6f9f">⑤ ACK：HDEL backup + ZREM processing</text>
+    <text x="905" y="522" fill="#b7791f">⑥ 每 5 秒扫描 processing</text>
+    <text x="900" y="577" fill="#b7791f">⑦ 超时 resurrect：LPUSH 回队列（≤3 次）</text>
+    <text x="905" y="632" fill="#b7791f">⑧ 超过 3 次：ZADD 到 dead</text>
+    <text x="905" y="687" fill="#b7791f">⑨ 清理 24 小时前的死信</text>
+  </g>
+
+  <text x="600" y="785" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">Redis key：redis:mq:{queue}（List） · :backup（Hash） · :processing（ZSet） · :dead（ZSet）</text>
+</svg>

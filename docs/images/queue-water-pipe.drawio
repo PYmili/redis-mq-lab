@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="单向队列-水管道" id="queue-water-pipe">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="2" value="单向队列：像水管道一样的 FIFO" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="28" width="1000" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="从一方进入，另一方出来" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="68" width="1000" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8f4ff;strokeColor=#2f6f9f;strokeWidth=3;container=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="170" width="440" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#5b7f95;strokeColor=#2f6f9f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="264" y="162" width="18" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#5b7f95;strokeColor=#2f6f9f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="718" y="162" width="18" height="146" as="geometry" />
+        </mxCell>
+
+        <mxCell id="7" value="单向队列" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="0" y="20" width="440" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Redis List · FIFO" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="0" y="48" width="440" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="9" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4a90c2;strokeWidth=2;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="76" y="80" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4a90c2;strokeWidth=2;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="206" y="80" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#4a90c2;strokeWidth=2;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="336" y="80" width="28" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="12" value="生产者" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="195" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="消费者" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="195" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2f6f9f;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;" edge="1" parent="1" source="12" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2f6f9f;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;" edge="1" parent="1" source="4" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="入队" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="218" y="202" width="32" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="出队" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="749" y="202" width="32" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="18" value="水从入口流入、从出口流出；消息先进先出，不会倒流" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="350" width="1000" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

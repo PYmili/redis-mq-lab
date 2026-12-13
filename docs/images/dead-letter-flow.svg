@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="deadTitle deadDesc">
+  <title id="deadTitle">死信队列流程</title>
+  <desc id="deadDesc">重试达到上限的消息写入死信 ZSet，保留 24 小时后由定时任务按时间区间批量清理。</desc>
+  <defs>
+    <marker id="arrowDead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7f95"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="520" fill="#ffffff"/>
+
+  <text x="600" y="52" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="24" font-weight="700" fill="#1f3b57">死信队列流程</text>
+  <text x="600" y="86" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="14" fill="#5b7f95">重试达到上限的消息进入死信 ZSet，保留 24 小时后由定时任务清理</text>
+
+  <rect x="40" y="210" width="180" height="130" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text x="130" y="247" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#1f3b57">① 重试达到上限</text>
+  <text x="130" y="282" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">processing 超时未 ack</text>
+  <text x="130" y="306" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">重试 ≥ 3 次</text>
+
+  <rect x="290" y="165" width="300" height="220" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="440" y="201" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#1f3b57">② dead() 写入死信</text>
+
+  <rect x="310" y="215" width="260" height="48" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+  <text x="440" y="235" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">ZADD dead</text>
+  <text x="440" y="253" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="11" fill="#5b7f95">消息实体 + score = 进入时间</text>
+
+  <rect x="310" y="275" width="260" height="32" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+  <text x="440" y="295" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">ZREM processing</text>
+
+  <rect x="310" y="315" width="260" height="32" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+  <text x="440" y="335" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">HDEL backup</text>
+
+  <text x="440" y="369" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="11" fill="#b85450">任一步失败则回滚死信与备份</text>
+
+  <rect x="660" y="200" width="230" height="150" rx="8" ry="8" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+  <text x="775" y="232" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#1f3b57">③ 死信 ZSet</text>
+  <text x="775" y="257" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="11" fill="#5b7f95">redis:mq:{queue}:dead</text>
+  <text x="775" y="286" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">消息实体 · score = 进入时间</text>
+  <text x="775" y="318" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#b85450">保留 24 小时</text>
+
+  <rect x="960" y="200" width="210" height="150" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text x="1065" y="232" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#1f3b57">④ 定时清理</text>
+  <text x="1065" y="264" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">每 10 秒扫描</text>
+  <text x="1065" y="292" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">ZREMRANGEBYSCORE</text>
+  <text x="1065" y="320" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">删除 24 小时前的死信</text>
+
+  <g stroke="#5b7f95" stroke-width="2" stroke-linecap="round">
+    <line x1="220" y1="275" x2="290" y2="275" marker-end="url(#arrowDead)"/>
+    <line x1="590" y1="275" x2="660" y2="275" marker-end="url(#arrowDead)"/>
+    <line x1="890" y1="275" x2="960" y2="275" marker-end="url(#arrowDead)"/>
+  </g>
+
+  <text x="600" y="466" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">死信以消息实体存储，score 为进入死信的时间，因此可以按时间区间批量清理</text>
+</svg>

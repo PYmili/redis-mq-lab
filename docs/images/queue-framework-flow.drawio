@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="整体框架流程" id="queue-framework-flow">
+    <mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="2" value="Redis List 消息队列整体流程" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="30" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="生产 → 消费 → 确认；未 ack 超过 3 秒会重投，最多 3 次后进入死信" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="70" width="1200" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="生产者" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="110" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="消费者" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="110" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Redis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="110" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="后台任务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="110" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="8" style="endArrow=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#b7c4cf;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="155" y="160" as="sourcePoint" />
+            <mxPoint x="155" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" style="endArrow=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#b7c4cf;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="160" as="sourcePoint" />
+            <mxPoint x="455" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" style="endArrow=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#b7c4cf;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="160" as="sourcePoint" />
+            <mxPoint x="760" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" style="endArrow=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#b7c4cf;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="160" as="sourcePoint" />
+            <mxPoint x="1050" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="12" style="endArrow=block;endFill=1;html=1;strokeColor=#2f6f9f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="155" y="205" as="sourcePoint" />
+            <mxPoint x="760" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" style="endArrow=block;endFill=1;html=1;strokeColor=#2f6f9f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="260" as="sourcePoint" />
+            <mxPoint x="760" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" style="endArrow=block;endFill=1;html=1;strokeColor=#2f6f9f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="315" as="sourcePoint" />
+            <mxPoint x="760" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" style="endArrow=block;endFill=1;html=1;strokeColor=#2f6f9f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="350" as="sourcePoint" />
+            <mxPoint x="455" y="405" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="530" y="350" />
+              <mxPoint x="530" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" style="endArrow=block;endFill=1;html=1;strokeColor=#2f6f9f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="455" y="470" as="sourcePoint" />
+            <mxPoint x="760" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" style="endArrow=block;endFill=1;html=1;strokeColor=#b7791f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="530" as="sourcePoint" />
+            <mxPoint x="760" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" style="endArrow=block;endFill=1;html=1;strokeColor=#b7791f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="585" as="sourcePoint" />
+            <mxPoint x="760" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" style="endArrow=block;endFill=1;html=1;strokeColor=#b7791f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="640" as="sourcePoint" />
+            <mxPoint x="760" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" style="endArrow=block;endFill=1;html=1;strokeColor=#b7791f;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1050" y="695" as="sourcePoint" />
+            <mxPoint x="760" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="21" value="① LPUSH 消息（入队）" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="318" y="180" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="② RPOP 消息（出队）" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="483" y="235" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="③ HSET backup + ZADD processing" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="448" y="290" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="④ 业务处理" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="355" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="⑤ ACK：HDEL backup + ZREM processing" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#2f6f9f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="448" y="445" width="320" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="⑥ 每 5 秒扫描 processing" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#b7791f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="505" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="⑦ 超时 resurrect：LPUSH 回队列（≤3 次）" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#b7791f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="755" y="560" width="290" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="⑧ 超过 3 次：ZADD 到 dead" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#b7791f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="615" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="⑨ 清理 24 小时前的死信" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#b7791f;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="795" y="670" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="30" value="Redis key：redis:mq:{queue}（List） · :backup（Hash） · :processing（ZSet） · :dead（ZSet）" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="770" width="1200" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

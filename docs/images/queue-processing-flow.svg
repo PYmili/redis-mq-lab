@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="procTitle procDesc">
+  <title id="procTitle">消息取出后：备份与 processing 登记</title>
+  <desc id="procDesc">消费者从 List 取出消息后，先写入 backup 哈希备份实体，再写入 processing 集合登记领取时间，等待成功消费后再删除。</desc>
+  <defs>
+    <marker id="arrowProc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6f9f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="620" fill="#ffffff"/>
+
+  <text x="600" y="52" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="24" font-weight="700" fill="#1f3b57">消息取出后：备份与 processing 登记</text>
+  <text x="600" y="84" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="14" fill="#5b7f95">消息从 List 取出后不会丢失：先备份实体，再登记处理中状态，等待消费者成功消费</text>
+
+  <rect x="70" y="210" width="240" height="190" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="190" y="244" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#1f3b57">消息队列（List）</text>
+  <text x="190" y="266" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">redis:mq:{queue}</text>
+
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57" text-anchor="middle">
+    <rect x="100" y="285" width="180" height="28" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+    <text x="190" y="304">消息 1</text>
+    <rect x="100" y="325" width="180" height="28" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+    <text x="190" y="344">消息 2</text>
+    <rect x="100" y="365" width="180" height="28" rx="6" ry="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+    <text x="190" y="384">消息 3</text>
+  </g>
+
+  <rect x="440" y="255" width="180" height="100" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="530" y="292" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#1f3b57">消费者</text>
+  <text x="530" y="318" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">业务处理中…</text>
+
+  <rect x="720" y="100" width="360" height="420" rx="10" ry="10" fill="none" stroke="#9aa7b4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="730" y="131" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#2f6f9f">② HSET 备份消息实体</text>
+
+  <rect x="760" y="140" width="300" height="110" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text x="910" y="184" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#1f3b57">backup（Hash）</text>
+  <text x="910" y="210" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">id → 消息实体</text>
+
+  <text x="730" y="351" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#2f6f9f">③ ZADD 登记（领取时间）</text>
+
+  <rect x="760" y="360" width="300" height="110" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text x="910" y="404" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#1f3b57">processing（ZSet）</text>
+  <text x="910" y="430" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">id · score = 领取时间</text>
+
+  <rect x="735" y="478" width="330" height="30" rx="6" ry="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+  <text x="900" y="498" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#1f3b57">处理中暂存区：等待 ack；3 秒未确认会被重投</text>
+
+  <g stroke="#2f6f9f" stroke-width="2" stroke-linecap="round" fill="none">
+    <line x1="310" y1="305" x2="440" y2="305" marker-end="url(#arrowProc)"/>
+    <path d="M 620 285 H 690 V 195 H 760" marker-end="url(#arrowProc)"/>
+    <path d="M 620 335 H 690 V 415 H 760" marker-end="url(#arrowProc)"/>
+  </g>
+
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#2f6f9f" text-anchor="middle">
+    <text x="375" y="297">① RPOP 取出消息</text>
+  </g>
+
+  <text x="600" y="586" text-anchor="middle" font-family="'Segoe UI','Microsoft YaHei',system-ui,-apple-system,sans-serif" font-size="12" fill="#5b7f95">backup 保存消息实体，processing 保存消息 id 与领取时间；两者在 ack 成功后才删除</text>
+</svg>

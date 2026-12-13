@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="死信队列流程" id="dead-letter-flow">
+    <mxGraphModel dx="1400" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="2" value="死信队列流程" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="30" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="重试达到上限的消息进入死信 ZSet，保留 24 小时后由定时任务清理" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="72" width="1200" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="180" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="① 重试达到上限" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="0" y="22" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="processing 超时未 ack" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="0" y="58" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="重试 ≥ 3 次" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="4">
+          <mxGeometry x="0" y="82" width="180" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="8" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;container=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="165" width="300" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="② dead() 写入死信" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="8">
+          <mxGeometry x="0" y="20" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="ZADD dead&#xa;消息实体 + score = 进入时间" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="8">
+          <mxGeometry x="20" y="50" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="ZREM processing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="8">
+          <mxGeometry x="20" y="110" width="260" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="HDEL backup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;strokeWidth=1;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="8">
+          <mxGeometry x="20" y="150" width="260" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="任一步失败则回滚死信与备份" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#b85450;convertToSvg=1;" vertex="1" parent="8">
+          <mxGeometry x="0" y="190" width="300" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="14" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;container=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="200" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="③ 死信 ZSet" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="14">
+          <mxGeometry x="0" y="16" width="230" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="redis:mq:{queue}:dead" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="14">
+          <mxGeometry x="0" y="44" width="230" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="消息实体 · score = 进入时间" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="14">
+          <mxGeometry x="0" y="72" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="保留 24 小时" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#b85450;convertToSvg=1;" vertex="1" parent="14">
+          <mxGeometry x="0" y="104" width="230" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="19" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;container=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="200" width="210" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="④ 定时清理" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="19">
+          <mxGeometry x="0" y="16" width="210" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="每 10 秒扫描" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="19">
+          <mxGeometry x="0" y="50" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="ZREMRANGEBYSCORE" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="19">
+          <mxGeometry x="0" y="78" width="210" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="删除 24 小时前的死信" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#1f3b57;convertToSvg=1;" vertex="1" parent="19">
+          <mxGeometry x="0" y="106" width="210" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="24" style="endArrow=block;endFill=1;html=1;strokeColor=#5b7f95;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="275" as="sourcePoint" />
+            <mxPoint x="290" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" style="endArrow=block;endFill=1;html=1;strokeColor=#5b7f95;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="275" as="sourcePoint" />
+            <mxPoint x="660" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" style="endArrow=block;endFill=1;html=1;strokeColor=#5b7f95;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="275" as="sourcePoint" />
+            <mxPoint x="960" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="27" value="死信以消息实体存储，score 为进入死信的时间，因此可以按时间区间批量清理" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5b7f95;convertToSvg=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="450" width="1200" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
