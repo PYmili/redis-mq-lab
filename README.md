@@ -4,6 +4,11 @@
 
 > 本项目用于学习与实验，不是生产级消息队列实现。已知的可靠性、并发和性能问题见 [docs/mq-design-review.md](docs/mq-design-review.md)。
 
+## 相关文档
+
+- [Redis 实现消息队列 - List 篇](docs/Redis实现消息队列-List篇.md)：项目的实现过程与设计取舍
+- [设计问题记录](docs/mq-design-review.md)：当前实现的可靠性、并发和性能问题
+
 ## 功能
 
 - **生产 / 消费**：生产者 `LPUSH` 写入队列，消费者 `RPOP` 取出，FIFO 消费。
@@ -117,7 +122,10 @@ src/main/java/io/github/pymili/redismqlab
 │       └── list/RedisListMessageQueueImpl.java
 └── task/mq/         # processing 扫描与死信清理任务
 
-docs/mq-design-review.md  # 设计问题记录
+docs/
+├── Redis实现消息队列-List篇.md  # 实现过程文章
+├── mq-design-review.md          # 设计问题记录
+└── images/                      # 文章配图
 ```
 
 ## 测试
